@@ -1,0 +1,15 @@
+const express = require('express');
+const router = express.Router();
+const {RideController} = require('../controllers');
+const authenticateUser = require('../middlewares/auth');
+router.post("/request",authenticateUser,RideController.requestRide);
+router.post('/accept',authenticateUser,RideController.acceptRide);
+router.post('/reject', authenticateUser, RideController.rejectRide);
+router.post("/start",authenticateUser,RideController.startRide);
+router.post("/complete",authenticateUser,RideController.completeRide);
+router.get("/:rideId",authenticateUser,RideController.getRides);
+router.patch("/ride/:rideId/cancel",authenticateUser,RideController.cancelRide);
+router.patch("/ride/:rideId/pay",authenticateUser,RideController.makePayment);
+router.patch("/ride/:rideId/driver-cancel",authenticateUser,RideController.driverCancelRide);
+router.get("/:rideId/driver-location",authenticateUser,RideController.getDriverLocation);
+module.exports = router;
